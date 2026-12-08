@@ -1,0 +1,12 @@
+1. Extract zip ini ke folder project photobooth lo, timpa file yang sama.
+2. Tambah di .env (lalu isi sesuai alamat yang bisa dibuka dari HP):
+   PHOTOBOOTH_PUBLIC_URL=http://192.168.1.10:8000
+3. Jalankan:
+   npm install
+   php artisan migrate
+   php artisan db:seed --class=TemplateSeeder
+   php artisan storage:link        (kalau belum)
+   npm run build                   (atau npm run dev)
+4. php.ini: upload_max_filesize=64M dan post_max_size=128M, lalu restart server.
+5. Jalankan server biar bisa diakses HP: php artisan serve --host=0.0.0.0
+   (booth dibuka di http://localhost:8000 supaya kamera jalan; QR otomatis berisi PHOTOBOOTH_PUBLIC_URL)
